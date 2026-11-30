@@ -2,21 +2,18 @@
 
 | Paper item | Produced by (section of `project.ipynb`) | Result file and keys |
 |---|---|---|
-| Table 1 (published, exact replication, ladder, benchmarks) | notebook §2 (`exp_kmz2`), §6 (`exp_attr`) | `results/kmz2.json` (`exact`, `exact_linear_z1e3`, `ladder`, `bench_*`); `results/attr.json` (`signals`) |
-| Table 2 (placebo grid, paired gaps) | notebook §3 (`exp_main`) | `results/main.json` (`grid`) |
-| Table 3 (detection rates) | notebook §5 (`exp_sim`, three runs) | `results/sim.json`, `results/sim_dp_strong.json`, `results/sim_ltr.json` |
-| Figure 1 (complexity, E1 and E2) | notebook §3 (`exp_main`), §9 (`make_figs`) | `results/main.json` (`curve`) -> `figures/fig_complexity.pdf` |
-| Figure 2 (mechanism) | notebook §3, §4, §9 | `main.json` (`grid`), `mech.json` (`similarity`, `weights`) -> `figures/fig_mechanism.pdf` |
-| Appendix: review response, implementation details | text | - |
-| Appendix: placebo definitions, MC precision (Table 4), joint bands (Table 5) | notebook §3 (`exp_main`) | `main.json` (`grid.*.mc_se`, `joint`) |
-| Appendix: complexity curve (Table 6), post-2020 extension (Table 7) | notebook §3 (`exp_main`) | `main.json` (`curve`, `curve_increase_12_to_12000`, `grid.*.post`) |
-| Appendix: attribution (Table 8) | notebook §6 (`exp_attr`) | `attr.json` (`attribution`) |
-| Appendix: intercept (Table 9), ablation (Table 10) | notebook §4 (`exp_mech`) | `mech.json` (`intercept`, `ablation`) |
-| Appendix: fresh period (Table 11) | notebook §4 (`exp_mech`) | `mech.json` (`fresh`), plan in `prereg_fresh.json` |
-| Appendix: matched networks (Table 12) | notebook §7 (`exp_mlp2`) | `mlp2.json` |
-| Appendix: implementation and costs (Table 13), Figure 3 | notebook §6, §9 | `attr.json` (`implementation`); `figures/fig_cumpnl.pdf` |
-| Course ridge baseline (Table 1 row), position correlations, weight distributions, post-2020 intervals | notebook §8 (`exp_extra`) | `results/extra.json` |
-| LaTeX table bodies | notebook §9 (`make_tables`) | `paper_tables/*.tex` (generated from the JSON files; no hand-copied numbers) |
-| Monthly forecasts | notebook §9 (`export_forecasts`) | `results/forecasts_monthly.csv` (averaged positions), `results/main_forecasts.npz` (every draw) |
+| Table 1 (published, exact replication, one-change ladder with paired step tests, benchmarks, course baseline) | §2 (`exp_kmz2`), §8 (`exp_extra`) | `results/kmz2.json` (`exact`, `exact_linear_z1e3`, `ladder`, `step_diff`); `results/extra.json` (`bench`, `ridge_baseline`) |
+| Table 2 (placebo grid with paired gaps; course-baseline row) | §3 (`exp_main`), §8 (`exp_extra`) | `results/main.json` (`grid`); `results/extra.json` (`ridge`) |
+| Table 3 (detection rates, incl. course baseline) | §5 (`exp_sim`, three runs) | `results/sim.json`, `results/sim_dp_strong.json`, `results/sim_ltr.json` |
+| Figure 1 (complexity, E1 and E2) | §3 (`exp_main`), §9 (`make_figs`) | `results/main.json` (`curve`) -> `figures/fig_complexity.pdf` |
+| Figure 2 (mechanism) | §3, §4, §9 | `main.json` (`grid`), `mech.json` (`similarity`, `weights`) -> `figures/fig_mechanism.pdf` |
+| Appendix A (review response), B (implementation details) | text | - |
+| Appendix C: placebo definitions, Table 4 (Monte Carlo precision), Table 5 (every cell of Table 2 with its interval), Table 6 (E2 detection rates), Table 7 (joint bands) | §3, §5, §8 | `main.json` (`grid.*.mc_se`, `joint`); `extra.json` (`ridge`); `sim*.json` |
+| Appendix D: Table 8 (complexity curve with intervals), Table 9 (post-2020 extension) | §3, §8 | `main.json` (`curve`, `curve_increase_12_to_12000`); `extra.json` (`post`, `ridge`) |
+| Appendix E: Table 10 (attribution), Table 11 (intercept variants), Table 12 (input ablation) | §4 (`exp_mech`), §6 (`exp_attr`), §8 | `attr.json` (`attribution`); `mech.json` (`intercept`, `ablation`); `extra.json` (`ridge`) |
+| Appendix F: Table 13 (pre-specified fresh period) | §4 (`exp_mech`), §8 | `mech.json` (`fresh`), plan in `prereg_fresh.json`; `extra.json` (`ridge.fresh`) |
+| Appendix G: Table 14 (matched networks), Table 15 (ex-ante implementation and costs), Figure 3 | §7 (`exp_mlp2`), §8, §9 | `mlp2.json`; `extra.json` (`implementation`); `figures/fig_cumpnl.pdf` |
+| LaTeX table bodies | §9 (`make_tables`) | `paper_tables/*.tex` (generated from the JSON files; no hand-copied numbers) |
+| Monthly forecasts | §9 (`export_forecasts`), §8 | `results/forecasts_monthly.csv` (averaged positions), `results/main_forecasts.npz` (every draw), `results/ridge_forecast.npy` (course baseline) |
 
 All code is in `project.ipynb`; its sections run in this order. Each experiment is one function (`exp_kmz2`, `exp_main`, `exp_mech`, `exp_sim`, `exp_attr`, `exp_mlp2`, `exp_extra`) followed by a cell that displays its results.
