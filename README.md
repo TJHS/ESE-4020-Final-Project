@@ -38,4 +38,4 @@ To open it interactively instead, run `pip install notebook`, then `jupyter note
 
 **Step 3 (optional).** To recompute everything from scratch, set the flags in `RUN` (first code cell) to `True` and run all cells again (about 2.5 hours on two cores). Section 2 needs the KMZ files described above in `kmz_replication/` and skips with a message if they are missing. Every experiment fixes its random seeds, so a rerun reproduces the saved numbers exactly.
 
-Penalties are chosen on validation targets 1950-1979; the test period (targets 1980-2025) is scored once; placebo AR(1) models are fitted on data through 1979. `MANIFEST.md` lists which notebook section produces each table and figure.
+Penalties are chosen on validation targets 1950-1979, and the test period (targets 1980-2025) is never used to choose anything. The pre-specified test is KMZ's published setting (gamma = 2, T = 12, P = 12,000); all other settings are exploratory. Placebo AR(1) models are fitted on data through 1979. `MANIFEST.md` lists which notebook section produces each table and figure.
