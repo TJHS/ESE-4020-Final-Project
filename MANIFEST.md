@@ -9,9 +9,9 @@
 | Figure 1 (complexity, E1 and E2) | §3 (`exp_main`), §10 (`make_figs`) | `results/main.json` (`curve`) -> `figures/fig_complexity.pdf` |
 | Figure 2 (mechanism) | §3, §4, §10 | `main.json` (`grid`), `mech.json` (`similarity`, `weights`) -> `figures/fig_mechanism.pdf` |
 | Appendix A (review response), B (implementation details) | text | - |
-| Appendix C: placebo definitions, Table 4 (Monte Carlo precision), Table 5 (every cell of Table 2 with its interval), Table 6 (E2 detection rates), Table 7 (joint bands) | §3, §5, §8 | `main.json` (`grid.*.mc_se`, `joint`); `extra.json` (`ridge`); `sim*.json` |
-| Appendix D: Table 8 (complexity curve with intervals), Table 9 (post-2020 extension) | §3, §8 | `main.json` (`curve`, `curve_increase_12_to_12000`); `extra.json` (`post`, `ridge`) |
-| Appendix E: Table 10 (attribution), Table 11 (intercept variants), Table 12 (input ablation) | §4 (`exp_mech`), §6 (`exp_attr`), §8 | `attr.json` (`attribution`); `mech.json` (`intercept`, `ablation`); `extra.json` (`ridge`) |
+| Appendix C: placebo definitions, Table 4 (Monte Carlo precision), Table 5 (every cell of Table 2 with its interval), Table 6 (E2 detection rates), Table 7 (joint bands); each with a course-baseline row | §3, §5, §8 | `main.json` (`grid.*.mc_se`, `joint`); `extra.json` (`ridge`, `ridge_baseline`); `sim*.json` |
+| Appendix D: Table 8 (post-2020 extension), Table 9 (complexity curve with intervals) | §3, §8 | `extra.json` (`post`, `ridge`); `main.json` (`curve`, `curve_increase_12_to_12000`) |
+| Appendix E: Table 10 (attribution), Table 11 (intercept variants), Table 12 (input ablation) | §4 (`exp_mech`), §6 (`exp_attr`), §8 | `attr.json` (`attribution`); `mech.json` (`intercept`, `ablation`); `extra.json` (`ridge`, `ridge_baseline`) |
 | Appendix F: Table 13 (pre-specified fresh period) | §4 (`exp_mech`), §8 | `mech.json` (`fresh`), plan in `prereg_fresh.json`; `extra.json` (`ridge.fresh`) |
 | Appendix G: Table 14 (matched networks), Table 15 (ex-ante implementation and costs), Figure 3 | §7 (`exp_mlp2`), §8, §10 | `mlp2.json`; `extra.json` (`implementation`); `figures/fig_cumpnl.pdf` |
 | LaTeX table bodies | §10 (`make_tables`) | `paper_tables/*.tex` (generated from the JSON files; no hand-copied numbers) |
